@@ -2,8 +2,10 @@ export interface Flight {
   slug: string;
   from: string;
   to: string;
-  /** YYYY-MM-DD */
-  date: string;
+  /** The weekday this sample flight leaves: 0 = Sunday ... 6 = Saturday. */
+  weekday: number;
+  /** Weeks after the first available such weekday, so sample dates are spread out. */
+  weeksAhead: number;
   /** Local times */
   departure: string;
   arrival: string;
@@ -18,7 +20,8 @@ export const flights: Flight[] = [
     slug: "karachi-islamabad",
     from: "KHI",
     to: "ISB",
-    date: "2026-11-10",
+    weekday: 2,
+    weeksAhead: 0,
     departure: "8:30 am",
     arrival: "10:35 am",
     price: 3650000,
@@ -29,7 +32,8 @@ export const flights: Flight[] = [
     slug: "islamabad-dubai",
     from: "ISB",
     to: "DXB",
-    date: "2026-11-17",
+    weekday: 2,
+    weeksAhead: 1,
     departure: "1:00 pm",
     arrival: "3:15 pm",
     price: 8400000,
@@ -40,7 +44,8 @@ export const flights: Flight[] = [
     slug: "karachi-lahore",
     from: "KHI",
     to: "LHE",
-    date: "2026-11-12",
+    weekday: 4,
+    weeksAhead: 0,
     departure: "7:15 am",
     arrival: "9:05 am",
     price: 3200000,
@@ -51,7 +56,8 @@ export const flights: Flight[] = [
     slug: "islamabad-lahore",
     from: "ISB",
     to: "LHE",
-    date: "2026-11-19",
+    weekday: 4,
+    weeksAhead: 1,
     departure: "9:00 am",
     arrival: "10:00 am",
     price: 2250000,
@@ -62,7 +68,8 @@ export const flights: Flight[] = [
     slug: "karachi-peshawar",
     from: "KHI",
     to: "PEW",
-    date: "2026-11-24",
+    weekday: 2,
+    weeksAhead: 2,
     departure: "10:00 am",
     arrival: "12:05 pm",
     price: 3600000,

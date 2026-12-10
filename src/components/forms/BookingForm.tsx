@@ -9,6 +9,7 @@ import { Field, fieldControlClasses } from "@/components/ui/Field";
 import { airports } from "@/data/airports";
 import { flights } from "@/data/flights";
 import { simulateSubmit } from "@/lib/demo";
+import { getFlightDate } from "@/lib/flight-dates";
 import { bookingSchema, type BookingValues } from "@/lib/schemas";
 
 const passengerOptions = Array.from({ length: 12 }, (_, index) =>
@@ -30,6 +31,7 @@ export function BookingForm() {
   const flight = flights.find(
     (item) => item.slug === searchParams.get("flight"),
   );
+  // A search result for an airport links here with ?from=CODE.
   const departure =
     airports.find((airport) => airport.code === searchParams.get("from"))
       ?.code ?? "";
@@ -47,7 +49,7 @@ export function BookingForm() {
           ...emptyValues,
           from: flight.from,
           to: flight.to,
-          date: flight.date,
+          date: getFlightDate(flight),
           passengers: String(flight.passengers),
         }
       : { ...emptyValues, from: departure },

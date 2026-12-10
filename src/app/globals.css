@@ -93,6 +93,7 @@
   --animate-fly-move: flyMove 1.25s ease-in-out infinite alternate;
   --animate-slide-in-top: slideInTop 0.5s ease forwards;
   --animate-fade-in: fadeIn 0.15s ease-out both;
+  --animate-rise-in: riseIn 0.5s var(--ease-cubic-out) both;
 
   @keyframes flyMove {
     0% {
@@ -100,6 +101,16 @@
     }
     100% {
       transform: translate(-50%, 38%);
+    }
+  }
+
+  /* A short rise with no fade, so text stays visible from the first paint. */
+  @keyframes riseIn {
+    0% {
+      translate: 0 12px;
+    }
+    100% {
+      translate: 0 0;
     }
   }
 
@@ -129,6 +140,67 @@
     hsla(137, 40%, 12%, 0) 47%,
     hsla(137, 40%, 12%, 0.89) 96%
   );
+}
+
+/* ---------------------------------------------------------------
+   Home hero geometry
+   The hero's spacing, headline size and airplane size are all worked out
+   here, from the screen size, so the buttons, the airplane and the green/gold
+   seam always fit the visible screen. Hero.tsx and Service.tsx read these
+   same values, so the layout and the maths cannot drift apart.
+
+   --hero-text-bottom where the buttons end, measured from the top
+   --plane-tuck       how far the airplane's fin rises into the buttons
+                      (negative = stays clear of them)
+   The airplane image ratio is 0.289 (426 / 1474). The airplane sits 60%
+   above the seam and 40% below it, so the hero is at most the text height
+   plus 256px (0.6 x 426) tall.
+---------------------------------------------------------------- */
+:root {
+  --header-h: 80px;
+  --hero-pad: calc(var(--header-h) + clamp(16px, 4svh, 40px));
+  --hero-sub-h: 16px;
+  --hero-gap-1: clamp(12px, 2.6svh, 18px);
+  --hero-h1: clamp(34px, 11.5vw, 50px);
+  --hero-lh: 1.1;
+  --hero-gap-2: clamp(18px, 3.4svh, 28px);
+  /* Phones: full-width button (51px) + 12px + text link (21px) */
+  --hero-cta-h: 84px;
+  --hero-text-bottom: calc(
+    var(--hero-pad) + var(--hero-sub-h) + var(--hero-gap-1) + 2 *
+      var(--hero-lh) * var(--hero-h1) + var(--hero-gap-2) + var(--hero-cta-h)
+  );
+  --plane-tuck: -10px;
+  --hero-h: min(
+    clamp(500px, calc(100svh - 54px), 700px),
+    calc(var(--hero-text-bottom) - var(--plane-tuck) + 256px)
+  );
+  --plane-w: clamp(
+    560px,
+    calc((var(--hero-h) - var(--hero-text-bottom) + var(--plane-tuck)) * 5.77),
+    1474px
+  );
+  --plane-h: calc(var(--plane-w) * 0.289);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --header-h: 89px;
+    --hero-pad: calc(var(--header-h) + clamp(16px, 4svh, 56px));
+    --hero-sub-h: 20px;
+    --hero-gap-1: clamp(14px, 3svh, 25px);
+    /* The vw cap keeps the two-line headline inside the container */
+    --hero-h1: clamp(48px, min(11.2svh, 9.5vw), 100px);
+    --hero-lh: 0.95;
+    --hero-gap-2: clamp(18px, 4svh, 40px);
+    /* Two buttons side by side */
+    --hero-cta-h: 51px;
+    --plane-tuck: 12px;
+    --hero-h: min(
+      clamp(540px, calc(100svh - 100px), 820px),
+      calc(var(--hero-text-bottom) - var(--plane-tuck) + 256px)
+    );
+  }
 }
 
 /* Typography tokens change per breakpoint, like the original :root rules */

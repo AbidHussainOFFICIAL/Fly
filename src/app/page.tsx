@@ -13,6 +13,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+// Sample flight dates move with the calendar, so rebuild this page every hour.
+export const revalidate = 3600;
+
 export default function HomePage() {
   return (
     <>

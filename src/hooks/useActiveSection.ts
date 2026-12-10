@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 
 /**
- * Returns the id of the section that is crossing the middle of the viewport.
- * Sections not listed in `ids` keep the previous section highlighted.
+ * Returns the id of the listed section that has most recently passed a line
+ * 40% of the way down the screen. It depends only on where the page is
+ * scrolled to, never on the direction of travel, and sections that are not
+ * listed (such as the ones between About and Flights) belong to the one above.
  */
 export function useActiveSection(
   ids: readonly string[],
@@ -13,23 +15,40 @@ export function useActiveSection(
   useEffect(() => {
     if (!enabled) return;
 
-    const sections = ids
-      .map((id) => document.getElementById(id))
-      .filter((section): section is HTMLElement => section !== null);
+    let frame = 0;
 
-    if (sections.length === 0) return;
+    const update = () => {
+      frame = 0;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActiveId(entry.target.id);
+      const line = window.innerHeight * 0.4;
+      let current: string | null = null;
+      let currentTop = -Infinity;
+
+      for (const id of ids) {
+        const top = document.getElementById(id)?.getBoundingClientRect().top;
+
+        if (top !== undefined && top <= line && top > currentTop) {
+          current = id;
+          currentTop = top;
         }
-      },
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
+      }
 
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+      setActiveId(current);
+    };
+
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
   }, [ids, enabled]);
 
   return enabled ? activeId : null;

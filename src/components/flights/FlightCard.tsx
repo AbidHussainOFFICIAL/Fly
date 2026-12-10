@@ -3,6 +3,7 @@ import { IoAirplane } from "react-icons/io5";
 import { Button } from "@/components/ui/Button";
 import { getAirport } from "@/data/airports";
 import type { Flight } from "@/data/flights";
+import { getFlightDate } from "@/lib/flight-dates";
 import { formatDate, formatPrice } from "@/lib/format";
 
 interface FlightCardProps {
@@ -16,7 +17,7 @@ export function FlightCard({ flight }: FlightCardProps) {
   const details = [
     [
       "Date:",
-      formatDate(flight.date, {
+      formatDate(getFlightDate(flight), {
         weekday: "short",
         day: "numeric",
         month: "short",
