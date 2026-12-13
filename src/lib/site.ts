@@ -1,3 +1,16 @@
+export interface Social {
+  name: "Instagram" | "Facebook" | "LinkedIn" | "X" | "WhatsApp";
+  href: string;
+}
+
+/**
+ * The company's real profile links, for example
+ * `{ name: "Instagram", href: "https://www.instagram.com/yourhandle" }`.
+ * Icons appear in the footer and the links are published to search engines
+ * as soon as you add them. Leave it empty until the profiles exist.
+ */
+const socials: Social[] = [];
+
 export const siteConfig = {
   name: "Fly",
   title: "Fly - Private Jet Charter in Pakistan",
@@ -18,12 +31,7 @@ export const siteConfig = {
     postalCode: "75600",
     country: "PK",
   },
-  socials: {
-    twitter: "https://twitter.com/flycharterpk",
-    facebook: "https://www.facebook.com/flycharterpk",
-    pinterest: "https://www.pinterest.com/flycharterpk",
-    instagram: "https://www.instagram.com/flycharterpk",
-  },
+  socials,
 } as const;
 
 export interface NavLink {

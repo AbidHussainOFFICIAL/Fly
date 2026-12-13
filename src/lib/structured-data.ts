@@ -35,7 +35,9 @@ export function homeJsonLd() {
           addressCountry: siteConfig.address.country,
         },
         areaServed: { "@type": "Country", name: "Pakistan" },
-        sameAs: Object.values(siteConfig.socials),
+        ...(siteConfig.socials.length > 0 && {
+          sameAs: siteConfig.socials.map((social) => social.href),
+        }),
       },
       {
         "@type": "WebSite",

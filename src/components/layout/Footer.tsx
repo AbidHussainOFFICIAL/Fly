@@ -1,21 +1,22 @@
 import Link from "next/link";
+import type { IconType } from "react-icons";
 import {
-  IoCall,
-  IoLocation,
-  IoLogoFacebook,
-  IoLogoInstagram,
-  IoLogoPinterest,
-  IoLogoTwitter,
-  IoMail,
-} from "react-icons/io5";
+  FaFacebookF,
+  FaInstagram,
+  FaLinkedinIn,
+  FaWhatsapp,
+  FaXTwitter,
+} from "react-icons/fa6";
+import { IoCall, IoLocation, IoMail } from "react-icons/io5";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
-import { siteConfig } from "@/lib/site";
+import { siteConfig, type Social } from "@/lib/site";
 
 const linkColumns = [
   {
     title: "Explore",
     links: [
+      { label: "Services", href: "/#services" },
       { label: "About", href: "/#about" },
       { label: "Flights", href: "/flights" },
       { label: "Fleet", href: "/fleet" },
@@ -23,50 +24,45 @@ const linkColumns = [
     ],
   },
   {
-    title: "Links",
+    title: "Help",
     links: [
-      { label: "Terms of Use", href: "/terms" },
+      { label: "FAQs", href: "/faq" },
       { label: "Contact", href: "/contact" },
       { label: "News & Press", href: "/news" },
-      { label: "FAQs", href: "/faq" },
+      { label: "Terms of Use", href: "/terms" },
     ],
   },
 ];
 
-const socials = [
-  { label: "Twitter", href: siteConfig.socials.twitter, Icon: IoLogoTwitter },
-  {
-    label: "Facebook",
-    href: siteConfig.socials.facebook,
-    Icon: IoLogoFacebook,
-  },
-  {
-    label: "Pinterest",
-    href: siteConfig.socials.pinterest,
-    Icon: IoLogoPinterest,
-  },
-  {
-    label: "Instagram",
-    href: siteConfig.socials.instagram,
-    Icon: IoLogoInstagram,
-  },
-];
+const socialIcons: Record<Social["name"], IconType> = {
+  Instagram: FaInstagram,
+  Facebook: FaFacebookF,
+  LinkedIn: FaLinkedinIn,
+  X: FaXTwitter,
+  WhatsApp: FaWhatsapp,
+};
 
-const linkClasses = "mt-[5px] transition-fast hocus:text-white";
-const listTitleClasses = "mb-[15px] text-fs-6 font-bold text-white";
-const contactItemClasses = "mt-[12px] flex items-center gap-[5px]";
-const contactLinkClasses = "text-fs-7 transition-fast hocus:text-vegas-gold";
+const listTitleClasses = "mb-[10px] text-fs-6 font-bold text-white";
+const linkClasses =
+  "inline-block py-[8px] text-[1.5rem] text-white/80 underline-offset-4 transition-fast hocus:text-white hocus:underline md:py-[6px]";
+const contactItemClasses = "flex items-start gap-[12px]";
+const contactIconClasses = "mt-[11px] shrink-0 text-satin-sheen-gold";
+
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+  `${siteConfig.address.street}, ${siteConfig.address.city}`,
+)}`;
 
 export function Footer() {
   return (
     <footer className="bg-phthalo-green-2 bg-[url('/images/footer-bg.png')] [background-position:center_85%] bg-no-repeat">
       <Container>
-        <div className="grid gap-[30px] py-[90px] md:grid-cols-2 xl:grid-cols-[1fr_0.4fr_0.4fr_0.6fr]">
-          <div>
+        <div className="grid grid-cols-2 gap-x-[24px] gap-y-[40px] pt-[64px] pb-[48px] md:grid-cols-3 md:gap-x-[30px] md:pt-[80px] lg:grid-cols-[1.6fr_1fr_1fr_1.5fr]">
+          <div className="col-span-2 md:col-span-3 lg:col-span-1">
             <Logo />
 
-            <p className="mt-[20px] text-fs-5 font-medium text-white xl:me-[80px]">
-              Private jet charters save your time and give you comfort.
+            <p className="mt-[20px] max-w-[30ch] text-fs-5 font-medium text-balance text-white">
+              Private jet charters across Pakistan and to Dubai, planned around
+              your day.
             </p>
           </div>
 
@@ -86,66 +82,72 @@ export function Footer() {
             </nav>
           ))}
 
-          <div>
+          <div className="col-span-2 md:col-span-1">
             <h2 className={listTitleClasses}>Contact</h2>
 
             <ul>
               <li className={contactItemClasses}>
-                <IoCall
-                  aria-hidden="true"
-                  className="shrink-0 text-satin-sheen-gold"
-                />
-                <a href={siteConfig.phone.href} className={contactLinkClasses}>
+                <IoCall aria-hidden="true" className={contactIconClasses} />
+
+                <a href={siteConfig.phone.href} className={linkClasses}>
                   {siteConfig.phone.display}
                 </a>
               </li>
 
               <li className={contactItemClasses}>
-                <IoMail
-                  aria-hidden="true"
-                  className="shrink-0 text-satin-sheen-gold"
-                />
-                <a
-                  href={`mailto:${siteConfig.email}`}
-                  className={contactLinkClasses}
-                >
+                <IoMail aria-hidden="true" className={contactIconClasses} />
+
+                <a href={`mailto:${siteConfig.email}`} className={linkClasses}>
                   {siteConfig.email}
                 </a>
               </li>
 
               <li className={contactItemClasses}>
-                <IoLocation
-                  aria-hidden="true"
-                  className="shrink-0 text-satin-sheen-gold"
-                />
-                <address className="text-fs-7">
-                  {siteConfig.address.street}, {siteConfig.address.city}
+                <IoLocation aria-hidden="true" className={contactIconClasses} />
+
+                <address className="not-italic">
+                  <a
+                    href={mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={linkClasses}
+                  >
+                    {siteConfig.address.street}, {siteConfig.address.city}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
                 </address>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="border-t border-white/10 py-[30px] text-center md:flex md:items-center md:justify-between">
-          <p>
-            Copyright {new Date().getFullYear()} by {siteConfig.author}.
+        <div className="flex flex-col gap-[16px] border-t border-white/10 py-[28px] md:flex-row md:items-center md:justify-between">
+          <p className="pe-[84px] text-[1.4rem] text-white/80 md:pe-0">
+            &copy; {new Date().getFullYear()} {siteConfig.name}. Designed and
+            built by {siteConfig.author}.
           </p>
 
-          <ul className="mt-[15px] flex justify-center gap-[10px] md:mt-0">
-            {socials.map(({ label, href, Icon }) => (
-              <li key={label}>
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${label} (opens in a new tab)`}
-                  className="rounded-circle bg-british-racing-green p-[12px] text-white transition-fast hocus:bg-white hocus:text-satin-sheen-gold"
-                >
-                  <Icon aria-hidden="true" />
-                </a>
-              </li>
-            ))}
-          </ul>
+          {siteConfig.socials.length > 0 && (
+            <ul className="flex gap-[10px]">
+              {siteConfig.socials.map(({ name, href }) => {
+                const Icon = socialIcons[name];
+
+                return (
+                  <li key={name}>
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${name} (opens in a new tab)`}
+                      className="grid size-[44px] place-items-center rounded-circle bg-british-racing-green text-[18px] text-white transition-fast hocus:bg-white hocus:text-phthalo-green-2"
+                    >
+                      <Icon aria-hidden="true" />
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
         </div>
       </Container>
     </footer>
