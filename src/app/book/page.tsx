@@ -15,12 +15,13 @@ export default function BookPage() {
   return (
     <>
       <PageHeader
+        compact
         title="Book a Flight"
         description="Choose your route and date and we will send you a quote."
       />
 
-      <section aria-label="booking" className="py-[100px]">
-        <Container className="mx-auto max-w-[820px]">
+      <section aria-label="booking" className="py-[48px] md:py-[72px]">
+        <Container>
           <Suspense fallback={null}>
             <BookingForm />
           </Suspense>

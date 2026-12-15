@@ -29,7 +29,7 @@ export function ContactForm() {
       noValidate
       onSubmit={handleSubmit(onSubmit)}
       onChange={() => setIsSent(false)}
-      className="grid gap-[20px] md:grid-cols-2"
+      className="grid gap-x-[20px] md:grid-cols-2"
     >
       <Field label="Name" error={errors.name?.message}>
         {(control) => (

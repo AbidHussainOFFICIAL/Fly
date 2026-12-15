@@ -1,4 +1,5 @@
 import { useId, type ReactNode } from "react";
+import { IoAlertCircle } from "react-icons/io5";
 
 interface FieldControlProps {
   id: string;
@@ -15,7 +16,7 @@ interface FieldProps {
 }
 
 export const fieldControlClasses =
-  "block w-full border border-phthalo-green-2 bg-phthalo-green-3 px-[20px] py-[15px] text-white [color-scheme:dark] placeholder:text-morning-blue focus:border-satin-sheen-gold aria-invalid:border-error";
+  "block w-full border border-morning-blue/70 bg-phthalo-green-3 px-[18px] py-[15px] text-[1.6rem] text-white [color-scheme:dark] placeholder:text-morning-blue focus:border-satin-sheen-gold focus:outline-3 focus:outline-offset-2 focus:outline-satin-sheen-gold/70 aria-invalid:border-error aria-invalid:focus:border-error";
 
 export function Field({ label, error, className, children }: FieldProps) {
   const id = useId();
@@ -23,7 +24,10 @@ export function Field({ label, error, className, children }: FieldProps) {
 
   return (
     <div className={className}>
-      <label htmlFor={id} className="mb-[8px] block font-semibold text-white">
+      <label
+        htmlFor={id}
+        className="mb-[8px] block text-[1.5rem] font-semibold text-white"
+      >
         {label}
       </label>
 
@@ -33,7 +37,18 @@ export function Field({ label, error, className, children }: FieldProps) {
         "aria-describedby": error ? errorId : undefined,
       })}
 
-      <p id={errorId} role="alert" className="mt-[6px] text-fs-8 text-error">
+      {/* The message row is always reserved, so an error never moves the page. */}
+      <p
+        id={errorId}
+        role="alert"
+        className="mt-[6px] flex min-h-[22px] items-start gap-[6px] text-fs-8 text-error"
+      >
+        {error && (
+          <IoAlertCircle
+            aria-hidden="true"
+            className="mt-[2px] shrink-0 text-[16px]"
+          />
+        )}
         {error}
       </p>
     </div>
