@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { topicValues } from "@/data/contact";
 import { todayISO } from "@/lib/format";
 
 const phonePattern = /^\+?[0-9\s()-]{7,20}$/;
@@ -10,6 +11,7 @@ const email = z.email("Enter a valid email address.");
 export const newsletterSchema = z.object({ email });
 
 export const contactSchema = z.object({
+  topic: z.enum(topicValues),
   name,
   email,
   phone: z

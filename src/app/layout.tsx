@@ -6,6 +6,7 @@ import "@fontsource/dm-sans/latin-700.css";
 import "./globals.css";
 import { BackToTop } from "@/components/layout/BackToTop";
 import { Footer } from "@/components/layout/Footer";
+import { HashScroll } from "@/components/layout/HashScroll";
 import { Header } from "@/components/layout/Header";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { ogImage } from "@/lib/metadata";
@@ -60,10 +61,11 @@ export default function RootLayout({
         <div id="page-content">
           <main id="main-content" tabIndex={-1} className="outline-none">
             <MotionProvider>{children}</MotionProvider>
+            <BackToTop />
           </main>
 
           <Footer />
-          <BackToTop />
+          <HashScroll />
         </div>
 
         <noscript>

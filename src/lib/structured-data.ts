@@ -51,6 +51,54 @@ export function homeJsonLd() {
   };
 }
 
+/** The contact page, with the company's real phone, email, address and hours. */
+export function contactPageJsonLd() {
+  return {
+    "@context": context,
+    "@type": "ContactPage",
+    "@id": absoluteUrl("/contact#page"),
+    url: absoluteUrl("/contact"),
+    name: `Contact ${siteConfig.name}`,
+    mainEntity: {
+      "@type": "TravelAgency",
+      "@id": absoluteUrl("/#organization"),
+      name: siteConfig.name,
+      url: absoluteUrl("/"),
+      telephone: siteConfig.phone.display,
+      email: siteConfig.email,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: siteConfig.address.street,
+        addressLocality: siteConfig.address.city,
+        addressRegion: siteConfig.address.region,
+        postalCode: siteConfig.address.postalCode,
+        addressCountry: siteConfig.address.country,
+      },
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer service",
+        telephone: siteConfig.phone.display,
+        email: siteConfig.email,
+        areaServed: "PK",
+        hoursAvailable: {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday",
+          ],
+          opens: "00:00",
+          closes: "23:59",
+        },
+      },
+    },
+  };
+}
+
 /** One service with a starting price per route, built from the flight data. */
 export function flightsJsonLd(flights: Flight[]) {
   return {

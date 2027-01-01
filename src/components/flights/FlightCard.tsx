@@ -8,12 +8,15 @@ import { formatDate, formatPrice } from "@/lib/format";
 
 interface FlightCardProps {
   flight: Flight;
+  /** Use 2 when no other heading sits between the page title and the cards. */
+  headingLevel?: 2 | 3;
 }
 
 const labelClasses =
   "text-[1.1rem] font-bold tracking-[1.5px] text-morning-blue uppercase";
 
-export function FlightCard({ flight }: FlightCardProps) {
+export function FlightCard({ flight, headingLevel = 3 }: FlightCardProps) {
+  const Heading = headingLevel === 2 ? "h2" : "h3";
   const from = getAirport(flight.from);
   const to = getAirport(flight.to);
   const date = getFlightDate(flight);
@@ -43,9 +46,9 @@ export function FlightCard({ flight }: FlightCardProps) {
       id={flight.slug}
       className="relative flex h-full flex-col border border-phthalo-green-2 bg-phthalo-green-3 p-[24px] transition-[translate,border-color] duration-200 ease-out md:p-[28px] hocus-within:-translate-y-[4px] hocus-within:border-satin-sheen-gold"
     >
-      <h3 className="sr-only">
+      <Heading className="sr-only">
         {from.city} to {to.city}
-      </h3>
+      </Heading>
 
       {/* The route: airport codes joined by a dotted line and a plane. */}
       <div

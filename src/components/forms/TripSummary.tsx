@@ -55,7 +55,7 @@ export function TripSummary({ values }: { values: Partial<TripValues> }) {
           >
             {from?.code ?? "---"}
           </p>
-          <p className="mt-[8px] text-fs-8">{from?.city ?? "Choose airport"}</p>
+          <p className="mt-[8px] text-fs-8">{from?.city ?? "Not chosen"}</p>
         </div>
 
         <div
@@ -73,7 +73,7 @@ export function TripSummary({ values }: { values: Partial<TripValues> }) {
           >
             {to?.code ?? "---"}
           </p>
-          <p className="mt-[8px] text-fs-8">{to?.city ?? "Choose airport"}</p>
+          <p className="mt-[8px] text-fs-8">{to?.city ?? "Not chosen"}</p>
         </div>
       </div>
 
@@ -83,7 +83,7 @@ export function TripSummary({ values }: { values: Partial<TripValues> }) {
         <div>
           <dt className={labelClasses}>Date</dt>
           <dd className="mt-[2px] text-[1.6rem] font-semibold text-white">
-            {date ?? <span className="text-morning-blue">Choose a date</span>}
+            {date ?? <span className="text-morning-blue">Not chosen</span>}
           </dd>
         </div>
 
@@ -93,7 +93,7 @@ export function TripSummary({ values }: { values: Partial<TripValues> }) {
             {count > 0 ? (
               `${count} ${count === 1 ? "passenger" : "passengers"}`
             ) : (
-              <span className="text-morning-blue">Choose passengers</span>
+              <span className="text-morning-blue">Not chosen</span>
             )}
           </dd>
         </div>

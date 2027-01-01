@@ -34,7 +34,7 @@ export default function FlightsPage() {
             {flights.map((flight, index) => (
               <li key={flight.slug}>
                 <Reveal delay={(index % 3) * 0.1} className="h-full">
-                  <FlightCard flight={flight} />
+                  <FlightCard flight={flight} headingLevel={2} />
                 </Reveal>
               </li>
             ))}

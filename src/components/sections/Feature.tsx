@@ -17,7 +17,7 @@ const cards = [
     title: ["Join our", "cabin crew"],
     image: "/images/feature-2.jpg",
     position: "object-[50%_25%]",
-    href: "/contact",
+    href: "/contact?topic=careers",
   },
 ];
 
@@ -43,7 +43,7 @@ export function Feature() {
                   against future flights.
                 </p>
 
-                <Button href="/contact" variant="offer">
+                <Button href="/contact?topic=card" variant="offer">
                   Get Card
                 </Button>
               </div>
